@@ -1,0 +1,4 @@
+import {isIP} from 'node:net';
+import type {Config} from './types.js';
+function privateV4(ip:string){const p=ip.split('.').map(Number);return p.length===4&&(p[0]===10||p[0]===127||p[0]===0||(p[0]===169&&p[1]===254)||(p[0]===172&&p[1]!>=16&&p[1]!<=31)||(p[0]===192&&p[1]===168)||p[0]!>=224);}
+export function assertSafeTarget(c:Config,allowPrivate=false){const u=new URL(c.target);const h=u.hostname.toLowerCase().replace(/^\[|\]$/g,'');const ip=isIP(h);const localName=h==='localhost'||h.endsWith('.localhost')||h.endsWith('.local')||h==='metadata'||h==='metadata.google.internal';const localIp=ip===4?privateV4(h):ip===6&&(h==='::1'||h.startsWith('fc')||h.startsWith('fd')||h.startsWith('fe80'));if((localName||localIp)&&!allowPrivate)throw new Error('Private/local targets are blocked. Use --allow-private-target only for your own local test environment.');}
