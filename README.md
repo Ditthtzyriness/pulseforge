@@ -16,7 +16,7 @@ PulseForge is a local-first, open-source CLI for measuring HTTP endpoint behavio
 - **Threshold gates** for latency and error rate; useful in CI.
 - **JSON and self-contained HTML reports** with no external assets.
 - **Portable runtime**: Node.js built-ins only at runtime; no Docker, database, or native addon.
-- **Scenario files** keep repeatable test plans in version control.
+- **JSON workload files** keep repeatable test plans in version control.
 
 ## Requirements
 
@@ -90,14 +90,14 @@ Reports are written to `./pulseforge-reports/` by default. Override with `--out 
 | `method` | string | `GET` | HTTP method |
 | `headers` | object | `{}` | Request headers |
 | `body` | string | — | Optional request body |
-| `durationSeconds` | number | `10` | Maximum workload duration (1–600) |
-| `concurrency` | number | `1` | Concurrent workers (1–100) |
+| `durationSeconds` | integer | required | Maximum workload duration (1–600) |
+| `concurrency` | integer | required | Concurrent workers (1–100) |
 | `timeoutMs` | number | `5000` | Per-request timeout (100–60000) |
 | `maxRequests` | number | `1000` | Hard request ceiling (1–100000) |
 | `thresholds.p95Ms` | number | — | Fail if p95 exceeds this value |
 | `thresholds.errorRatePercent` | number | — | Fail if error rate exceeds this percentage |
 
-The request body is sent as provided. Do not place real credentials in committed scenario files. Use local untracked config files and rotate any credential that is accidentally exposed.
+The request body is sent as provided. Do not place real credentials in committed scenario files. Use local untracked config files and rotate any credential that is accidentally exposed. A ready-to-edit sample is available at `examples/staging-health.json`.
 
 ## CLI
 
