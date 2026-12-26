@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateConfig} from '../dist/config.js';
+import {assertSafeTarget} from '../dist/safety.js';
+const base={name:'test',target:'https://example.com/health',method:'GET',headers:{},durationSeconds:5,concurrency:2,timeoutMs:1000,maxRequests:50};
+test('accepts a valid bounded workload',()=>assert.doesNotThrow(()=>validateConfig(base)));
+test('rejects non-http protocols',()=>assert.throws(()=>validateConfig({...base,target:'file:///etc/passwd'}),/HTTP/));
+test('rejects excessive concurrency',()=>assert.throws(()=>validateConfig({...base,concurrency:101}),/concurrency/));
+test('rejects excessive request ceilings',()=>assert.throws(()=>validateConfig({...base,maxRequests:100001}),/maxRequests/));
+test('blocks loopback targets by default',()=>assert.throws(()=>assertSafeTarget({...base,target:'http://127.0.0.1:3000'}),/blocked/));
+test('allows loopback only with explicit local opt-in',()=>assert.doesNotThrow(()=>assertSafeTarget({...base,target:'http://127.0.0.1:3000'},true)));
