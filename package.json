@@ -20,5 +20,30 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "typescript": "^5.7.2"
-  }
+  },
+  "keywords": [
+    "api-testing",
+    "load-testing",
+    "performance-testing",
+    "http-benchmark",
+    "stress-testing",
+    "developer-tools",
+    "cli",
+    "typescript",
+    "nodejs",
+    "termux",
+    "linux",
+    "latency",
+    "throughput",
+    "api-benchmark"
+  ],
+  "author": "Ditthtzyriness",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ditthtzyriness/pulseforge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ditthtzyriness/pulseforge/issues"
+  },
+  "homepage": "https://github.com/Ditthtzyriness/pulseforge#readme"
 }
